@@ -37,7 +37,7 @@ logging.basicConfig(
 )
 
 SENDER_EMAIL = "theexperimentedsoldier@gmail.com"
-RECIPIENT_EMAIL = "aaronvm9@gmail.com"
+RECIPIENT_EMAIL = "theexperimentedsoldier@gmail.com"
 
 EMAIL_AUTH_DIR = "/home/deck/PycharmProjects/reverseimagesearch-arch"
 emailer = Emailer(
@@ -485,6 +485,7 @@ print("Select if Batch (Y/N):")
 isBatch = input().strip().upper()
 
 if isBatch == "Y":
+    #wait_until_time(0, 5)
     email_matrix = load_email_batches_json(JSON_FILE_PATH)
     for i, email_batch in enumerate(email_matrix, 1):
         print(f"\n--- Processing Batch {i}: {email_batch} ---")
@@ -530,8 +531,10 @@ if isBatch == "Y":
 
         send_batch_report(i, email_batch, clicked, reasons)
 
+        windows_to_close = load_apps_to_close(APP_FILE_PATH)
+        close_apps_by_title(windows_to_close)
         time.sleep(sleep_duration)
-        time.sleep(270)
+        #time.sleep(60)
 
 elif isBatch == "N":
     profile_folders, num_of_profiles = get_profile_folders(user_data_dir, target_folder)
